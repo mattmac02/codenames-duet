@@ -1,0 +1,21 @@
+{
+  "name": "codenames-duet",
+  "private": true,
+  "type": "module",
+  "description": "Static Codenames Duet: pass and play plus PeerJS room-code online. Built assets are committed; GitHub Pages deploys with no build step.",
+  "scripts": {
+    "build": "bun scripts/build.mjs",
+    "serve": "python3 -m http.server 8000"
+  },
+  "dependencies": {
+    "react": "19.2.5",
+    "react-dom": "19.2.5"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "bun-plugin-tailwind": "0.0.15",
+    "tailwindcss": "4.1.13",
+    "typescript": "5.6.3"
+  }
+}
