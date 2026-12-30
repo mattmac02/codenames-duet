@@ -1,0 +1,391 @@
+@import "tailwindcss";
+
+/* Self-hosted Barlow + Barlow Semi Condensed (SIL OFL 1.1, see
+   assets/fonts/*.LICENSE). Paths are relative to assets/app.css. */
+@font-face { font-family: "Barlow"; font-weight: 400; font-style: normal; font-display: swap; src: url("fonts/barlow-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Barlow"; font-weight: 500; font-style: normal; font-display: swap; src: url("fonts/barlow-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Barlow"; font-weight: 600; font-style: normal; font-display: swap; src: url("fonts/barlow-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Barlow"; font-weight: 700; font-style: normal; font-display: swap; src: url("fonts/barlow-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Barlow Semi Condensed"; font-weight: 600; font-style: normal; font-display: swap; src: url("fonts/barlow-semi-condensed-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Barlow Semi Condensed"; font-weight: 700; font-style: normal; font-display: swap; src: url("fonts/barlow-semi-condensed-latin-700-normal.woff2") format("woff2"); }
+
+/* Safe-area helpers (replaces tailwindcss-safe-area in the static build). */
+.pt-safe { padding-top: env(safe-area-inset-top, 0px); }
+.pb-safe { padding-bottom: max(env(safe-area-inset-bottom, 0px), 0.75rem); }
+
+@theme {
+  --text-xs: 12px;
+  --text-xs--line-height: 16px;
+  --text-sm: 14px;
+  --text-sm--line-height: 20px;
+  --text-base: 16px;
+  --text-base--line-height: 24px;
+  --text-lg: 18px;
+  --text-lg--line-height: 28px;
+  --text-xl: 20px;
+  --text-xl--line-height: 28px;
+  --text-2xl: 24px;
+  --text-2xl--line-height: 32px;
+  --text-3xl: 30px;
+  --text-3xl--line-height: 36px;
+  --text-4xl: 36px;
+  --text-4xl--line-height: 40px;
+  --text-5xl: 48px;
+  --text-5xl--line-height: 52px;
+}
+
+:root {
+  color-scheme: light dark;
+  --bg: #ddd3b8;
+  --surface: #efe6cd;
+  --text: #23281e;
+  --dim: #5c614f;
+  --border: #b9ab84;
+  --accent: #2e7d4f;
+  --on-accent: #f4efdd;
+  --radius: 10px;
+  --felt: #1d3b2a;
+  --felt-deep: #12241a;
+  --paper: #e8dcc0;
+  --paper-2: #dfd0a9;
+  --ink: #22271f;
+  --agent: #2e7d4f;
+  --agent-deep: #1f5c39;
+  --danger: #b3352b;
+  --assassin: #14161a;
+  --tan-mark: #8a6d3b;
+  --space-surface: var(--surface);
+  --space-surface-alt: var(--surface);
+  --space-muted: var(--dim);
+  --space-border: var(--border);
+  --space-accent: var(--accent);
+  /* One family system, after the physical game: Barlow Semi Condensed for
+     printed-card type (words, title, clues, big numbers), Barlow for UI. */
+  --font-ui: "Barlow", "Helvetica Neue", Arial, system-ui, sans-serif;
+  --font-condensed: "Barlow Semi Condensed", "Arial Narrow", "Helvetica Neue Condensed", Arial, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1710;
+    --surface: #1a2a1e;
+    --text: #ece4cb;
+    --dim: #a9b09a;
+    --border: #3a4a38;
+    --accent: #4caf7d;
+    --on-accent: #0e1a11;
+  }
+}
+
+@layer base {
+  body {
+    font-family: var(--font-ui);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  button, input, select, textarea { font-family: inherit; }
+  button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) {
+    min-height: 2.25rem;
+  }
+  button:focus-visible, input:focus-visible, [tabindex]:focus-visible {
+    outline: 3px solid var(--danger);
+    outline-offset: 2px;
+  }
+}
+
+.font-display {
+  font-family: var(--font-condensed);
+  letter-spacing: -0.005em;
+}
+/* Room codes only: condensed grotesque with tabular figures, no mono. */
+.font-type {
+  font-family: var(--font-condensed);
+  font-variant-numeric: tabular-nums;
+}
+.tabular {
+  font-family: var(--font-condensed);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+}
+.game-title {
+  font-family: var(--font-condensed);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  line-height: 0.95;
+}
+
+/* Desk surface: deep green felt with a soft pool of lamplight and grain. */
+.desk {
+  background:
+    radial-gradient(120% 90% at 50% 0%, rgba(255, 244, 200, 0.14), transparent 55%),
+    radial-gradient(90% 70% at 50% 115%, rgba(0, 0, 0, 0.45), transparent 60%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.07'/%3E%3C/svg%3E"),
+    linear-gradient(160deg, #234631, var(--felt) 45%, var(--felt-deep));
+  color: #ece4cb;
+}
+
+/* Paper material with grain and worn edges. */
+.paper {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.09'/%3E%3C/svg%3E"),
+    linear-gradient(155deg, #f0e5c8, var(--paper) 55%, var(--paper-2));
+  color: var(--ink);
+  box-shadow: 0 1px 2px rgba(10, 18, 12, 0.35), 0 10px 24px rgba(10, 18, 12, 0.28);
+}
+
+.folder-tab {
+  clip-path: polygon(0 100%, 0 18%, 6% 0, 58% 0, 66% 55%, 100% 55%, 100% 100%);
+}
+
+.redacted {
+  background: var(--ink);
+  color: transparent;
+  border-radius: 2px;
+  padding: 0 0.35em;
+  user-select: none;
+}
+
+/* Word cards */
+.word-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  aspect-ratio: 5 / 4;
+  border-radius: 7px 9px 8px 10px;
+  padding: 6px 4px;
+  text-align: center;
+  transition: transform 160ms ease, box-shadow 160ms ease, filter 160ms ease;
+  box-shadow: 0 2px 3px rgba(8, 14, 10, 0.45), 0 6px 14px rgba(8, 14, 10, 0.3), inset 0 0 0 1px rgba(90, 74, 40, 0.25);
+}
+.word-card .word {
+  font-family: var(--font-condensed);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.005em;
+  line-height: 1;
+  white-space: nowrap;
+  font-size: clamp(0.8rem, 3.6vw, 1.18rem);
+}
+.word-card .word-long { font-size: clamp(0.68rem, 3.05vw, 1rem); }
+@media (min-width: 1024px) {
+  .word-card .word { font-size: clamp(1.05rem, 1.75vw, 1.38rem); }
+  .word-card .word-long { font-size: clamp(0.92rem, 1.5vw, 1.18rem); }
+}
+.word-card.guessable { cursor: pointer; }
+.word-card.guessable:hover, .word-card.guessable:focus-visible {
+  transform: translateY(-3px) rotate(0deg) !important;
+  box-shadow: 0 6px 8px rgba(8, 14, 10, 0.5), 0 14px 26px rgba(8, 14, 10, 0.4), inset 0 0 0 2px var(--agent);
+  filter: brightness(1.05);
+}
+.word-card:disabled { cursor: default; opacity: 1; }
+
+.card-found {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.08'/%3E%3C/svg%3E"),
+    linear-gradient(155deg, #3a9a63, var(--agent) 55%, var(--agent-deep));
+  color: #f2f7e9;
+}
+.card-dead {
+  background: linear-gradient(155deg, #a99a76, #8f8062);
+  color: #3d372a;
+}
+.card-assassin {
+  background: linear-gradient(155deg, #262a31, var(--assassin) 60%, #000);
+  color: #e8e2d0;
+}
+.key-green { box-shadow: inset 0 0 0 3px var(--agent), 0 2px 3px rgba(8,14,10,.45), 0 6px 14px rgba(8,14,10,.3); background: linear-gradient(155deg, #cfe3c2, #b7d3a4); }
+.key-black { box-shadow: inset 0 0 0 3px var(--assassin), 0 2px 3px rgba(8,14,10,.45), 0 6px 14px rgba(8,14,10,.3); background: linear-gradient(155deg, #4a4d52, #2c2f34); color: #ece4cb; }
+.key-tan { box-shadow: inset 0 0 0 2px rgba(138, 109, 59, 0.55), 0 2px 3px rgba(8,14,10,.45), 0 6px 14px rgba(8,14,10,.3); }
+
+.stamp {
+  font-family: var(--font-condensed);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border: 2px solid currentColor;
+  border-radius: 4px;
+  padding: 0 0.3em;
+  transform: rotate(-6deg);
+  opacity: 0.92;
+  font-size: clamp(0.56rem, 2.1vw, 0.78rem);
+  line-height: 1.35;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25em;
+}
+
+@keyframes stamp-land {
+  0% { transform: scale(2.1) rotate(-16deg); opacity: 0; }
+  55% { transform: scale(0.94) rotate(-5deg); opacity: 1; }
+  75% { transform: scale(1.04) rotate(-7deg); }
+  100% { transform: scale(1) rotate(-6deg); opacity: 0.92; }
+}
+.stamp-in { animation: stamp-land 420ms cubic-bezier(0.2, 1.4, 0.4, 1) both; }
+
+@keyframes card-settle {
+  from { transform: translateY(10px) rotate(var(--tilt, 0deg)); opacity: 0; }
+  to { transform: translateY(0) rotate(var(--tilt, 0deg)); opacity: 1; }
+}
+.card-in { animation: card-settle 380ms ease both; }
+
+@keyframes seal-press {
+  0% { transform: scale(1.6) rotate(-18deg); opacity: 0; }
+  60% { transform: scale(0.96) rotate(-9deg); opacity: 1; }
+  100% { transform: scale(1) rotate(-11deg); opacity: 1; }
+}
+.seal-in { animation: seal-press 520ms cubic-bezier(0.2, 1.3, 0.4, 1) both; }
+
+@keyframes token-tick {
+  0% { transform: translateY(-6px) scale(1.15); }
+  100% { transform: translateY(0) scale(1); }
+}
+.token-in { animation: token-tick 300ms ease both; }
+
+@keyframes pulse-soft {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 1; }
+}
+.pulse-soft { animation: pulse-soft 1.6s ease-in-out infinite; }
+
+.token-disc {
+  width: 26px;
+  height: 26px;
+  border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 35% 30%, #f0e5c8, var(--paper-2) 70%, #c9b586);
+  color: #6b5732;
+  box-shadow: 0 2px 4px rgba(8, 14, 10, 0.5), inset 0 0 0 2px rgba(107, 87, 50, 0.45);
+}
+.token-disc.spent {
+  background: radial-gradient(circle at 35% 30%, #5a6656, #3c463a 75%);
+  color: #cfe3c2;
+  box-shadow: inset 0 0 0 2px rgba(207, 227, 194, 0.35);
+}
+
+.btn-ink, .btn-paper, .btn-danger {
+  font-family: var(--font-ui);
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.btn-ink {
+  background: linear-gradient(160deg, #2c4a36, var(--felt));
+  color: #f0e9d2;
+  box-shadow: 0 3px 8px rgba(8, 14, 10, 0.45), inset 0 0 0 1px rgba(240, 233, 210, 0.25);
+  transition: transform 120ms ease, filter 120ms ease;
+}
+.btn-ink:hover:not(:disabled) { filter: brightness(1.14); transform: translateY(-1px); }
+.btn-ink:active:not(:disabled) { transform: translateY(1px); }
+.btn-ink:disabled { opacity: 0.45; }
+
+.btn-paper {
+  background: linear-gradient(160deg, #f0e5c8, var(--paper-2));
+  color: var(--ink);
+  box-shadow: 0 3px 8px rgba(8, 14, 10, 0.4), inset 0 0 0 1px rgba(90, 74, 40, 0.4);
+  transition: transform 120ms ease, filter 120ms ease;
+}
+.btn-paper:hover:not(:disabled) { filter: brightness(1.05); transform: translateY(-1px); }
+.btn-paper:disabled { opacity: 0.45; }
+
+.btn-danger {
+  background: linear-gradient(160deg, #c2453a, var(--danger));
+  color: #f7ead9;
+  box-shadow: 0 3px 8px rgba(8, 14, 10, 0.45);
+}
+.btn-danger:disabled { opacity: 0.45; }
+
+.field {
+  font-family: var(--font-ui);
+  font-weight: 500;
+  background: rgba(244, 239, 221, 0.96);
+  color: var(--ink);
+  border: 1px solid rgba(90, 74, 40, 0.55);
+  border-radius: 8px;
+  box-shadow: inset 0 2px 5px rgba(90, 74, 40, 0.25);
+}
+.field::placeholder { color: #8a8064; text-transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .stamp-in, .card-in, .seal-in, .token-in, .pulse-soft { animation: none; }
+  .word-card, .btn-ink, .btn-paper { transition: none; }
+}
+
+/* --- Design pass after shipped board game sites (codenames.game,
+   horsepaste): board as hero on a table mat, wide physical-card
+   proportions, player panels with the active side lit, aligned grid. --- */
+
+.board-mat {
+  background:
+    radial-gradient(110% 100% at 50% 0%, rgba(255, 244, 200, 0.07), transparent 60%),
+    linear-gradient(165deg, rgba(0, 0, 0, 0.28), rgba(0, 0, 0, 0.42));
+  border: 1px solid rgba(236, 228, 203, 0.16);
+  border-radius: 14px;
+  padding: 8px;
+  box-shadow: inset 0 2px 14px rgba(0, 0, 0, 0.45), 0 14px 30px rgba(6, 12, 8, 0.35);
+}
+@media (min-width: 640px) {
+  .board-mat { padding: 14px; border-radius: 18px; }
+}
+
+.player-panel {
+  border-radius: 10px;
+  padding: 8px 12px;
+  background: rgba(236, 228, 203, 0.06);
+  box-shadow: inset 0 0 0 1px rgba(236, 228, 203, 0.16);
+  transition: box-shadow 200ms ease, background 200ms ease;
+}
+.player-active {
+  background: rgba(46, 125, 79, 0.22);
+  box-shadow: inset 0 0 0 2px #4caf7d, 0 4px 14px rgba(6, 12, 8, 0.35);
+}
+
+/* Physical Codenames cards are wide rectangles, about 8:5, with an inset
+   printed frame and a thicker bottom edge like card stock on a table. */
+.word-card {
+  aspect-ratio: 3 / 2;
+  border-radius: 6px;
+  border-bottom: 3px solid rgba(90, 74, 40, 0.45);
+}
+@media (min-width: 640px) {
+  .word-card { aspect-ratio: 8 / 5; }
+}
+.word-card::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border: 1px solid rgba(90, 74, 40, 0.28);
+  border-radius: 4px;
+  pointer-events: none;
+}
+.card-found::after, .card-assassin::after {
+  border-color: rgba(242, 247, 233, 0.35);
+}
+.word-card .word {
+  font-size: clamp(0.78rem, 3.5vw, 1.22rem);
+}
+@media (min-width: 1024px) {
+  .word-card .word { font-size: clamp(1.1rem, 1.85vw, 1.45rem); }
+  .word-card .word-long { font-size: clamp(0.95rem, 1.55vw, 1.22rem); }
+}
+.word-card.guessable:hover, .word-card.guessable:focus-visible {
+  transform: translateY(-3px) !important;
+}
+@keyframes card-settle {
+  from { transform: translateY(8px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+/* Timer token sides, as in the physical game: bystander side is the tan
+   disc above; checkmark side is green with a check. */
+.token-disc.token-check {
+  background: radial-gradient(circle at 35% 30%, #7fc79a, var(--agent) 70%, var(--agent-deep));
+  color: #f2f7e9;
+  box-shadow: 0 2px 4px rgba(8, 14, 10, 0.5), inset 0 0 0 2px rgba(242, 247, 233, 0.45);
+}
+select.field { appearance: auto; }
